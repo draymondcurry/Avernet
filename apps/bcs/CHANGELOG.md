@@ -43,6 +43,14 @@ All notable BCS changes are documented here. Items follow
 
 ### Breaking
 
+- **`bcs-service-api` 2.0.0.** External implementations of
+  `ManagedMessageDeliveryService` must implement `recover_capacity`,
+  `capacity_released` and `defer_preparation`. On success, `recover_capacity`
+  returns the number of due lane heads scanned (`usize`), including deferred
+  deliveries. Update exhaustive matches to handle the `WaitingCapacity`
+  status and `CapacityAvailable` event. See the
+  [delivery upgrade and rollback guidance](docs/message-delivery-service-api.md#异常-runresult-等待准入).
+
 - Rename `collaboration.experimental_fixed_loop_execution` to
   `collaboration.loop_execution_enabled`. Update existing configuration files;
   the old key is rejected rather than accepted as an alias. The default remains

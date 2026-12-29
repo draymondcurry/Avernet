@@ -6,7 +6,9 @@ Only the abnormal RunResult transaction can create it. A normal lifecycle
 write can expire, cancel or fail a waiter. Only `promote_waiting` can apply
 `CapacityAvailable` to that original, unsent delivery under a versioned
 capacity check. `waiting_capacity` queries return bounded, advisory lane
-heads. Authorization failure and temporary unavailability have separate
+heads. `recover_capacity` returns the count of due heads scanned, including
+those deferred, so the scheduler can back off after an empty page.
+Authorization failure and temporary unavailability have separate
 outcomes. `defer_waiting` applies versioned retry times independently within
 one page. `commit_transition` remains atomic across all changes.
 `try_is_available` separates a failed route lookup from confirmed offline

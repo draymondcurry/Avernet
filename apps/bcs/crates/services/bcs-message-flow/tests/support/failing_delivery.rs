@@ -28,7 +28,7 @@ impl FailingDelivery {
 
 #[async_trait::async_trait]
 impl ManagedMessageDeliveryService for FailingDelivery {
-    async fn recover_capacity(&self, preparation: &dyn bcs_service_api::ManagedDeliveryPreparationService, timeout: std::time::Duration) -> Result<(), ManagedDeliveryError> {
+    async fn recover_capacity(&self, preparation: &dyn bcs_service_api::ManagedDeliveryPreparationService, timeout: std::time::Duration) -> Result<usize, ManagedDeliveryError> {
         self.inner.recover_capacity(preparation, timeout).await
     }
     async fn capacity_released(&self) { self.inner.capacity_released().await }

@@ -167,11 +167,13 @@ pub enum ManagedDeliveryError {
 #[async_trait]
 pub trait ManagedMessageDeliveryService: Send + Sync {
     /// Recheck at most 32 due private RunResults. No transport I/O.
+    /// Return the number of due lane heads scanned, including deferred ones.
+    /// Zero means no head was due at the time of the query.
     async fn recover_capacity(
         &self,
         preparation: &dyn ManagedDeliveryPreparationService,
         timeout: std::time::Duration,
-    ) -> Result<(), ManagedDeliveryError>;
+    ) -> Result<usize, ManagedDeliveryError>;
     /// Coalesced release hint. A periodic scan covers missed notifications.
     async fn capacity_released(&self);
     /// A transient pre-send read failed. Retain the original unstarted Send.

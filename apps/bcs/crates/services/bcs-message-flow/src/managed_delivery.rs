@@ -547,7 +547,7 @@ impl ManagedMessageDelivery {
 
 #[async_trait]
 impl ManagedMessageDeliveryService for ManagedMessageDelivery {
-    async fn recover_capacity(&self, preparation: &dyn bcs_service_api::ManagedDeliveryPreparationService, timeout: std::time::Duration) -> Result<(), ManagedDeliveryError> {
+    async fn recover_capacity(&self, preparation: &dyn bcs_service_api::ManagedDeliveryPreparationService, timeout: std::time::Duration) -> Result<usize, ManagedDeliveryError> {
         self.check_capacity(preparation, timeout).await
     }
     async fn capacity_released(&self) { self.capacity_released.notified().await }
